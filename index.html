@@ -195,7 +195,7 @@ $('#share').onclick=async()=>{const m=Q[mine],text='我抽到〈'+m.nm+'〉。�
   }catch(e){if(e&&e.name==='AbortError')return;try{location.href='https://line.me/R/share?text='+encodeURIComponent(text+' '+url)}catch(_){toast('分享沒有成功，請改用存成圖片')}}};
 document.querySelectorAll('.choice').forEach(c=>c.onclick=()=>{
   const k=c.dataset.c; document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('on',x===c)); document.querySelectorAll('.panel').forEach(p=>p.classList.add('hide'));
-  if(k==='booth'){sendContact({way:'booth'});finish('謝謝','請把名片交給攤位夥伴。攤位上有兩本模擬報告可以翻。');return}
+  if(k==='booth'){if(LIVE&&!BOOTH){finish('謝謝你','回去想到什麼，傳訊息就好。');return}sendContact({way:'booth'}).catch(()=>{});finish('謝謝','請把名片交給攤位夥伴。攤位上有兩本模擬報告可以翻。');return}
   const p=$('#p-'+k); p.classList.remove('hide'); p.scrollIntoView({block:'center',behavior:'smooth'});
 });
 function shrink(file){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=URL.createObjectURL(file)})}
@@ -211,7 +211,7 @@ function finish(a,b){$('#thx').textContent=a;$('#thx2').textContent=b;show('s3')
 $('#line').onclick=()=>{const t=Q[mine]&&!Q[mine].other?('我最常聽到：'+Q[mine].q):'我在 12/19 年會的攤位填了問卷';window.open('https://line.me/R/oaMessage/%40379nlxcq/?'+encodeURIComponent(t),'_blank')};
 $('#back').onclick=()=>{show('s2');window.scrollTo(0,0)};
 $('#reset').onclick=()=>{mine=null;$('#otherbox').classList.add('hide');document.querySelectorAll('input').forEach(i=>i.value='');show('s1');window.scrollTo(0,0)};
-if(LIVE){document.querySelector('.demo').style.display='none';if(!BOOTH){document.querySelector('.choice[data-c="booth"]').style.display='none';document.querySelector('#s1 .sub').textContent='選一句，看看 12/19 年會現場大家的答案。'}}
+if(LIVE){document.querySelector('.demo').style.display='none';if(!BOOTH){document.querySelector('.choice[data-c="booth"]').innerHTML='<b>先不留，加官方 LINE</b><small>之後想到什麼，傳訊息就好</small>';document.querySelector('#s1 .sub').textContent='選一句，看看 12/19 年會現場大家的答案。'}}
 </script>
 </body>
 </html>
