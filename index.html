@@ -88,6 +88,10 @@ h2{font-family:"Noto Serif TC",Georgia,serif;font-size:21px;line-height:1.35;col
 .tarot .tips{background:none;border-top:1px dashed #F0C9B8;border-radius:0;margin:16px 0 0;padding:14px 4px 0;text-align:left}
 .tarot .tips p{margin:2px 0 10px;font-size:15px;line-height:1.6}.tarot .tips p:last-child{margin-bottom:0}
 .tarot .tips p{text-wrap:pretty}
+.ov{position:fixed;inset:0;background:rgba(30,26,24,.92);z-index:50;overflow:auto;padding:14px}
+.ovin{max-width:420px;margin:0 auto;text-align:center}.ovin p{color:#fff;font-size:15px;font-weight:700;margin:6px 0 10px}
+.ovin img{width:100%;border-radius:12px;display:block;-webkit-touch-callout:default;user-select:auto}
+.ovb{display:flex;gap:10px;justify-content:center;margin:12px 0 20px}.ovb .btn{text-decoration:none;min-width:120px;background:#fff}.ovb .btn.solid{background:var(--brand)}
 </style>
 </head>
 <body>
@@ -147,6 +151,7 @@ h2{font-family:"Noto Serif TC",Georgia,serif;font-size:21px;line-height:1.35;col
     <button class="btn wide" id="back">回到答案</button>
   </div>
 </div>
+<div class="ov hide" id="ov"><div class="ovin"><p>長按圖片，選「儲存圖片」或「下載圖片」</p><img id="ovimg" alt="你的牌"><div class="ovb"><a class="btn solid" id="ovdl" download="gungho_card.jpg">下載</a><button class="btn" id="ovx">關閉</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -174,14 +179,20 @@ function render(){
   $('#cin').innerHTML=(m.other?'':`<p class="t">可以先試</p><p>${m.t}</p>`)+more;
   document.querySelectorAll('.choice').forEach(c=>c.classList.remove('on')); document.querySelectorAll('.panel').forEach(p=>p.classList.add('hide'));
 }
-const LINE_ADD='https://line.me/R/ti/p/@379nlxcq';
-async function cardFile(){const m=Q[mine];const r=await fetch(m.file);if(!r.ok)throw 0;const bl=await r.blob();return new File([bl],'共好玟化_'+m.nm+'.jpg',{type:'image/jpeg'})}
-$('#save').onclick=async()=>{try{const f=await cardFile();const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('已下載這張牌')}catch(_){toast('這個預覽畫面無法下載，正式網址上可以')}};
-$('#share').onclick=async()=>{const m=Q[mine];const text='我抽到〈'+m.nm+'〉。在公司推永續的時候，你最常聽到哪一句？ '+LINE_ADD;
-  try{let f=null;try{f=await cardFile()}catch(_){ }
-    if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text})}
-    else if(navigator.share){await navigator.share({text})}
-    else{toast('電腦上沒有分享選單，請用手機開')}}catch(_){ }};
+const BASE='https://evvon-sys.github.io/cards/';
+const INAPP=/Line\/|FBAN|FBAV|FB_IAB|Instagram|MicroMessenger/i.test(navigator.userAgent);
+const cardUrl=()=>BASE+'c'+(mine+1)+'.html?openExternalBrowser=1';
+async function cardFile(){const m=Q[mine];const r=await fetch(m.file);if(!r.ok)throw 0;const bl=await r.blob();return new File([bl],'gungho_card'+(mine+1)+'.jpg',{type:'image/jpeg'})}
+$('#save').onclick=()=>{const m=Q[mine];$('#ovimg').src=m.file;$('#ovdl').href=m.file;$('#ovdl').style.display=INAPP?'none':'';$('#ov').classList.remove('hide')};
+$('#ovx').onclick=()=>$('#ov').classList.add('hide');
+$('#share').onclick=async()=>{const m=Q[mine],text='我抽到〈'+m.nm+'〉。在公司推永續的時候，你最常聽到哪一句？',url=cardUrl();
+  try{
+    if(navigator.share&&!INAPP){let f=null;try{f=await cardFile()}catch(_){ }
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:text+' '+url});return}
+      await navigator.share({text,url});return}
+    if(/Line\//i.test(navigator.userAgent)||/Android|iPhone|iPad/i.test(navigator.userAgent)){location.href='https://line.me/R/share?text='+encodeURIComponent(text+' '+url);return}
+    await navigator.clipboard.writeText(text+' '+url);toast('已複製文字和連結，可以貼給朋友')
+  }catch(e){if(e&&e.name==='AbortError')return;try{location.href='https://line.me/R/share?text='+encodeURIComponent(text+' '+url)}catch(_){toast('分享沒有成功，請改用存成圖片')}}};
 document.querySelectorAll('.choice').forEach(c=>c.onclick=()=>{
   const k=c.dataset.c; document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('on',x===c)); document.querySelectorAll('.panel').forEach(p=>p.classList.add('hide'));
   if(k==='booth'){sendContact({way:'booth'});finish('謝謝','請把名片交給攤位夥伴。攤位上有兩本模擬報告可以翻。');return}
