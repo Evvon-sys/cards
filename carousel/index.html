@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共好玟化｜永續是一種語言</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--o:#E8532A;--y:#F9A500;--g:#595959;--bg:#FFFDF9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#222;font-family:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--g)}
+#box{position:relative;margin:0 auto;width:min(100vw,calc(60vh*16/9));aspect-ratio:16/9;overflow:hidden;background:var(--bg)}
+body.fs{overflow:hidden}
+body.fs #box{width:min(100vw,calc(100vh*16/9));margin-top:calc((100vh - min(100vh,100vw*9/16))/2)}
+body.fs #panel{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:0;top:0;transform-origin:0 0;background:var(--bg);overflow:hidden}
+.s{position:absolute;inset:0;display:none}
+.s.on{display:block}
+.brand{position:absolute;left:64px;top:44px;display:flex;align-items:flex-start;gap:26px;z-index:3}
+.brand img{height:92px;display:block}
+.brand b{font-weight:700;font-size:40px;color:#595959;letter-spacing:.06em;line-height:1;margin-top:38px;padding-left:24px;border-left:3px solid #d9d3c8}
+.big{font-weight:900;font-size:130px;line-height:1.2;color:#333;letter-spacing:.01em}
+.big em{font-style:normal;color:var(--o)}
+.sub .key{display:block;margin-top:26px;padding:16px 26px;background:#FBE8E2;border-left:12px solid var(--o);border-radius:6px;font-weight:900;color:#333;font-size:1.06em;line-height:1.4;letter-spacing:.02em}
+.big .pre{display:block;font-size:.6em;line-height:1.35;margin-bottom:.28em;color:#333}
+.sub{margin-top:36px;font-weight:500;font-size:56px;line-height:1.38;color:var(--g)}
+.sub .src{display:block;margin-top:10px;font-size:30px;color:#9a9a9a}
+/* 左字右圖 */
+.split .big{font-size:104px}
+.split .sub{font-size:52px}
+.split .txt{position:absolute;left:90px;top:170px;bottom:60px;width:1080px;display:flex;flex-direction:column;justify-content:center}
+.split .vis{position:absolute;right:0;top:0;bottom:0}
+.vis.card{width:720px}
+.vis.card img{width:100%;height:100%;object-fit:cover;display:block}
+.vis.land{width:720px;display:flex;flex-direction:column;justify-content:center;padding-right:60px}
+.vis.land img{width:100%;height:580px;object-fit:cover;border-radius:18px;display:block}
+.vis.land.wide{width:880px}
+.vis.land.wide img{height:720px}
+.vis.land.tall{align-items:center}
+.vis.land.tall img{width:540px;height:770px}
+.vis.land.tall .cap{width:540px}
+.vis.land.doc img{object-fit:contain;background:#fff;border:2px solid #e2dccf;box-shadow:0 10px 36px rgba(0,0,0,.14)}
+.s.photos .ptitle{position:absolute;right:64px;top:76px;font-weight:900;font-size:54px;color:#333;letter-spacing:.02em;line-height:1}
+.s.photos .ptitle em{font-style:normal;color:var(--o)}
+.s.photos .pgrid{position:absolute;left:64px;right:64px;top:170px;bottom:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.s.photos .prow{display:flex;gap:22px}
+.s.photos .prow figure{margin:0;position:relative;border-radius:18px;overflow:hidden;background:#111;flex:none}
+.s.photos .prow img{width:100%;height:100%;display:block;object-fit:cover}
+.s.photos .prow figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 24px 14px;font-size:30px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.tag{display:inline-block;align-self:flex-start;font-weight:700;font-size:34px;line-height:1;color:var(--o);border:3px solid var(--o);border-radius:40px;padding:10px 24px;letter-spacing:.04em;margin-bottom:30px;background:#fff}
+.s.photos .ptitle .tag{font-size:28px;padding:8px 20px;margin:0 24px 0 0;vertical-align:6px}
+.s.names .ptitle{position:absolute;right:64px;top:76px;font-weight:900;font-size:54px;color:#333;line-height:1}
+.s.names .ngrid{position:absolute;left:64px;right:64px;top:165px;bottom:40px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.s.names h3{margin:0 0 14px;font-size:40px;font-weight:700;color:var(--o);letter-spacing:.06em}
+.s.names .llist{display:flex;flex-wrap:wrap;gap:16px}
+.s.names .llist span{width:206px;height:116px;background:#fff;border:2px solid #ece6dc;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:14px 18px;box-sizing:border-box}
+.s.names .llist img[alt="尼采實業"]{max-width:64%}
+.s.names .llist span.ph{flex-direction:column;border-style:dashed;font-size:26px;font-weight:700;color:#555;text-align:center;line-height:1.25}
+.s.names .llist span.ph small{font-size:20px;font-weight:500;color:#aaa;margin-top:6px}
+.s.names .llist img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.s.names .nlist{display:flex;flex-wrap:wrap;gap:16px}
+.s.names .nlist span{font-size:36px;font-weight:600;color:#444;background:#faf7f2;border:2px solid #e6dfd3;border-radius:14px;padding:14px 26px;line-height:1.1}
+.vis.land .cap{margin-top:14px;font-size:30px;color:#8a8a8a;text-align:right}
+.vis .slot{width:100%;height:580px;border-radius:18px;background:repeating-linear-gradient(45deg,#ece6dc,#ece6dc 26px,#f4efe7 26px,#f4efe7 52px);display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-size:42px;line-height:1.4;color:#8a8a8a}
+/* 效益地圖頁 */
+.map .head{position:absolute;left:90px;right:90px;top:160px;height:520px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.map .big{font-size:116px}
+.map .sub{margin-top:30px}
+.map .emap{position:absolute;left:390px;top:690px;width:1140px;height:auto;font-family:inherit}
+.map .sub .src{display:block;margin-top:6px}
+.map.side .head{left:90px;right:auto;width:1080px;top:175px;height:420px;text-align:left;justify-content:center}
+.map.side .big{font-size:84px;line-height:1.15}
+.map.side .sub{font-size:40px;margin-top:22px}
+.map.side .emap{left:70px;top:640px;width:1100px}
+.map.side .vis{position:absolute;right:0;top:0;bottom:0}
+.pair{display:flex;align-items:center;justify-content:center;gap:44px;font-size:82px;line-height:1.25}
+.pair small{display:block;font-size:44px;font-weight:700;margin-bottom:10px;letter-spacing:.06em}
+.pair .l{flex:1;text-align:right;color:#8f8f8f}
+.pair .r{flex:1;text-align:left;color:var(--o)}
+.pair .ar{flex:none;font-size:120px;color:var(--y)}
+#bar{display:none}
+
+#panel{max-width:1100px;margin:0 auto;padding:14px 16px 40px;color:#eee}
+#ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+#ctl button{font:inherit;font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid #666;background:#333;color:#fff;cursor:pointer}
+#ctl span{font-size:15px;color:#bbb;margin-left:6px}
+#notes{display:grid;grid-template-columns:9em 1fr;gap:1px;background:#444;border:1px solid #444;border-radius:8px;overflow:hidden;font-size:15px;line-height:1.6}
+#notes div{background:#2b2b2b;padding:8px 12px}
+#notes .k{color:#F9A500;font-weight:700}
+#notes .warn{color:#ff9d8a}
+
+
+/* 12/15 圖文對齊（一般照片頁）：左字右圖放在同一列，圖片上下切齊左邊文字區塊；圖說疊在圖片右下角 */
+.rowwrap{position:absolute;left:90px;right:90px;top:170px;bottom:60px;display:flex;align-items:center}
+.row2{display:grid;grid-template-columns:1080px 1fr;column-gap:60px;width:100%}
+.row2 .txt{position:static;width:auto;display:flex;flex-direction:column;justify-content:center;align-self:center}
+.vis2{position:relative;min-height:560px}
+.vis2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.vis2 .cap{position:absolute;right:14px;bottom:14px;font-size:22px;color:#fff;background:rgba(0,0,0,.45);padding:3px 12px;border-radius:8px}
+</style>
+</head>
+<body>
+<div id="box"><div id="stage">
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="txt"><div class="big">永續是一種語言，<br>點亮你獨特的專業價值</div><div class="sub">我們是永續價值的專業橋樑。</div></div><div class="vis land tall doc"><img src="img/book.jpg" alt=""><div class="cap"></div></div></section>
+<section class="s names"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="ptitle">我們的合作夥伴與陪過的客戶</div><div class="ngrid"><div class="ngrp"><h3>合作夥伴</h3><div class="llist"><span><img src="img/logo31.png" alt="尼采實業"></span><span><img src="img/logo32.png" alt="圓展教育科技"></span><span><img src="img/logo21.png" alt="臺灣休閒農業學會"></span><span><img src="img/logo22.png" alt="全球永續發展聯盟（GSA）"></span><span><img src="img/logo27.png" alt="致理科技大學"></span><span><img src="img/logo28.png" alt="中華少年成長文教基金會"></span><span><img src="img/logo29.png" alt="銀色連線"></span><span><img src="img/logo30.png" alt="多扶事業"></span><span><img src="img/logo33.png" alt="EverLab360"></span><span><img src="img/logo34.png" alt="星芽社會企業"></span><span><img src="img/logo35.png" alt="微碳石代"></span><span><img src="img/logo36.png" alt="鑫判科技"></span><span><img src="img/logo37.png" alt="齊禾品牌顧問"></span><span><img src="img/logo39.png" alt="樂活永續"></span><span><img src="img/logo14.png" alt="大慶旅運社"></span></div></div><div class="ngrp"><h3>服務客戶</h3><div class="llist"><span><img src="img/logo01.png" alt="頭城休閒農場"></span><span><img src="img/logo02.png" alt="大古鑄鐵"></span><span><img src="img/logo03.png" alt="帷可策略"></span><span><img src="img/logo04.png" alt="ModuLab"></span><span><img src="img/logo05.png" alt="勤億蛋品"></span><span><img src="img/logo06.png" alt="華視"></span><span><img src="img/logo07.png" alt="中華電信"></span><span><img src="img/logo08.png" alt="天晟醫院"></span><span><img src="img/logo09.png" alt="白永恩神父社會福利基金會"></span><span><img src="img/logo10.png" alt="愛慈社會福利基金會"></span><span><img src="img/logo11.png" alt="臺東縣康復之友協會"></span><span><img src="img/logo12.png" alt="思凡自然農園"></span><span><img src="img/logo13.png" alt="兔耳生活"></span><span><img src="img/logo15.png" alt="新紀元大學學院"></span><span><img src="img/logo16.png" alt="瓶蓋工廠台北製造所"></span><span><img src="img/logo17.png" alt="實心蛋捲"></span><span><img src="img/logo18.png" alt="台灣休閒農業發展協會"></span><span><img src="img/logo19.png" alt="滬尾休閒農業區"></span><span><img src="img/logo20.png" alt="花壇國中"></span><span><img src="img/logo40.png" alt="康莊休閒農業區"></span><span><img src="img/logo41.png" alt="那羅灣休閒農業區"></span></div></div></div></section>
+<section class="s map"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="head"><div class="big"><span class="pre">我們的基礎理論</span>從<em>事件鏈（IOOI）</em>走到<em>三重效益</em></div><div class="sub">事件鏈：投入、活動、產出、成果、影響力。<br>三重效益：環境、社會、經濟。<span class="src">《從責任到共好的雙效益革命》</span></div></div><svg class="emap" viewBox="0 0 1080 350" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C9B8B4"/></marker></defs><g opacity="1"><path d="M70,150 V85 Q70,70 85,70 H128" stroke="#C9B8B4" stroke-width="3" fill="none" marker-end="url(#ah)"/></g><g opacity="1"><path d="M252,70 H308" stroke="#C9B8B4" stroke-width="3" fill="none" marker-end="url(#ah)"/></g><g opacity="1"><path d="M432,70 H595 Q610,70 610,85 V148" stroke="#C9B8B4" stroke-width="3" fill="none" marker-end="url(#ah)"/></g><g opacity="1"><path d="M610,212 V275 Q610,290 595,290 H434" stroke="#C9B8B4" stroke-width="3" fill="none" marker-end="url(#ah)"/></g><g opacity="1"><path d="M308,290 H254" stroke="#C9B8B4" stroke-width="3" fill="none" marker-end="url(#ah)"/></g><g opacity="1"><path d="M128,290 H85 Q70,290 70,275 V212" stroke="#C9B8B4" stroke-width="3" fill="none" marker-end="url(#ah)"/></g><g opacity="1"><path d="M672,180 H748" stroke="#C9B8B4" stroke-width="3" fill="none" marker-end="url(#ah)"/><text font-size="27" fill="#555"><tspan x="710" y="150" text-anchor="middle">影響力</tspan></text></g><g opacity="1"><rect x="10.0" y="150.0" width="120" height="60" rx="30.0" fill="#FBE3D6"/><text x="70" y="191" text-anchor="middle" font-size="31" letter-spacing="4" fill="#555">投入</text></g><g opacity="1"><rect x="130.0" y="40.0" width="120" height="60" rx="30.0" fill="#F0A99B"/><text x="190" y="81" text-anchor="middle" font-size="31" letter-spacing="4" fill="#555">活動</text></g><g opacity="1"><rect x="310.0" y="40.0" width="120" height="60" rx="30.0" fill="#D9534F"/><text x="370" y="81" text-anchor="middle" font-size="31" letter-spacing="4" fill="#fff">產出</text></g><g opacity="1"><rect x="310.0" y="260.0" width="120" height="60" rx="30.0" fill="#9E4A4A"/><text x="370" y="301" text-anchor="middle" font-size="31" letter-spacing="4" fill="#fff">需求</text></g><g opacity="1"><rect x="130.0" y="260.0" width="120" height="60" rx="30.0" fill="#EFA0A8"/><text x="190" y="301" text-anchor="middle" font-size="31" letter-spacing="4" fill="#555">目標</text></g><g opacity="1"><rect x="550.0" y="150.0" width="120" height="60" rx="30.0" fill="#EE5A52"/><text x="610" y="191" text-anchor="middle" font-size="31" letter-spacing="4" fill="#fff">成果</text></g><g opacity="1"><rect x="474" y="30" width="54" height="296" rx="27" fill="#F5BF3F"/><text x="501" y="118" text-anchor="middle" font-size="26" fill="#555">利</text><text x="501" y="149" text-anchor="middle" font-size="26" fill="#555">害</text><text x="501" y="180" text-anchor="middle" font-size="26" fill="#555">關</text><text x="501" y="211" text-anchor="middle" font-size="26" fill="#555">係</text><text x="501" y="242" text-anchor="middle" font-size="26" fill="#555">人</text></g><g opacity="1"><text x="905" y="48" text-anchor="middle" font-size="27" letter-spacing="6" fill="#555">三重效益</text><rect x="756" y="72" width="300" height="216" rx="22" fill="none" stroke="#E0724B" stroke-width="3"/><rect x="768" y="96" width="120" height="58" rx="29" fill="#EFA0A8"/><text x="828" y="135" text-anchor="middle" font-size="22" fill="#555">社會效益</text><rect x="768" y="206" width="120" height="58" rx="29" fill="#FBE3D6"/><text x="828" y="245" text-anchor="middle" font-size="22" fill="#555">環境效益</text><path d="M888,125 H906 V235 H888 M906,180 H928" stroke="#C9B8B4" stroke-width="3" fill="none" marker-end="url(#ah)"/><rect x="932" y="151" width="116" height="58" rx="29" fill="#F0A99B"/><text x="990" y="190" text-anchor="middle" font-size="22" fill="#555">經濟效益</text></g></svg></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">一起做：共識營</span><div class="big"><span class="pre">沒有長期目標，每年都從零湊一次</span><em>我們先帶各部門<br>談出長期目標</em></div><div class="sub">知道要記錄哪些改變，部門交來的就不只是「這一年做了什麼」。</div></div><div class="vis2"><img src="img/team.jpg" alt=""><div class="cap">企業團隊的共識工作坊</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">一起做：共識營</span><div class="big"><span class="pre">我們在一家食品製造業帶共識營</span><em>員工主動認領永續工作<br>自己訂下完成時間</em></div><div class="sub">原本各部門談不攏。<br>共識營讓大家自己談出下一步。</div></div><div class="vis2"><img src="img/food.jpg" alt=""><div class="cap">工作坊現場</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">一起做：共識營</span><div class="big"><span class="pre">一家醫院的六組主管</span><em>自己訂出<br>一年內的永續目標</em></div><div class="sub">例如能源消耗降低 10%、男女起薪差距低於 3%。院長說：很多事以前就在做，這次學會把它們對到正確的目標。</div></div><div class="vis2"><img src="img/hospital_form.jpg" alt=""><div class="cap">工作坊桌上的行動計畫表單</div></div></div></div></section>
+<section class="s photos"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="ptitle"><span class="tag">一起做：共識營</span><em>企業與學校</em>的共識營</div><div class="pgrid"><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/camp1.jpg" alt="" style="object-position:50% 60%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/camp2.jpg" alt="" style="object-position:50% 20%"></figure></div><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/camp3.jpg" alt="" style="object-position:50% 45%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/camp4.jpg" alt="" style="object-position:50% 100%"></figure></div></div></section>
+<section class="s photos"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="ptitle"><span class="tag">一起做：共識營</span><em>非營利組織</em>的永續工作坊</div><div class="pgrid"><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/npo1.jpg" alt="" style="object-position:50% 35%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/npo4.jpg" alt="" style="object-position:50% 30%"></figure></div><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/npo3.jpg" alt="" style="object-position:50% 20%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/npo2.jpg" alt="" style="object-position:50% 90%"></figure></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">說清楚改變</span><div class="big"><span class="pre">多數報告書只寫到「做了多少」</span><em>我們陪你寫到<br>「誰改變了」</em></div><div class="sub">「30 位小農上完課」是做了多少；<br>「一個月內，15 位用在包裝或社群上」<br>是誰改變了。</div></div><div class="vis2"><img src="img/market9.jpg" alt=""><div class="cap">小農的永續市集</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">說清楚改變</span><div class="big"><span class="pre">做雞蛋和紫蘇茶的庇護工場，<br>在我們的課程中</span><em>看見自己創造的<br>效益是就業</em></div><div class="sub">原本他們把自己當成生產者，說做產品「耗掉 6 個人力」。後來改口：我們提供了 6 位身心障礙者工作機會。</div></div><div class="vis2"><img src="img/taitung.jpg" alt=""><div class="cap">庇護工場的永續課程</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">說清楚改變</span><div class="big"><span class="pre">散熱塗料只說「省電」，容易被取代<br>我們陪塗料公司多說一句「照顧司機」</span><em>打開物流、貨運<br>車隊的市場</em></div><div class="sub"><span class="key">環境效益加社會效益，帶來經濟效益，<br>這就是雙效益理論。</span></div></div><div class="vis2"><img src="img/truck.jpg" alt=""><div class="cap">示意圖</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="txt"><span class="tag">說清楚改變</span><div class="big"><span class="pre">我們協助一家科技公司<br>完成永續白皮書</span><em>一年內取得<br>近 1,000 萬資金</em></div><div class="sub">它想爭取大企業客戶，總被問「為什麼選你？」白皮書用永續語言說明了它的價值。資金來自政府補助、天使投資與銀行貸款。</div></div><div class="vis land doc"><img src="img/wecan_cover.jpg" alt=""><div class="cap">這家科技公司的永續白皮書</div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="txt"><span class="tag">說清楚改變</span><div class="big"><span class="pre">我們陪一個做兒童手錶的品牌<br>寫出永續白皮書</span><em>站上 SDGs 國際論壇<br>演講並獲獎</em></div><div class="sub">這個品牌用趨海塑膠做兒童繪畫手錶，在 <span style="white-space:nowrap">UN-SDGs</span> Impact Developers Conference 主講並獲獎。像這樣登上國際論壇的企業，我們已經協助了 8 個。</div></div><div class="vis land tall"><img src="img/podium.jpg" alt=""><div class="cap">曼谷，聯合國亞太經社會會議中心</div></div></section>
+<section class="s photos"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="ptitle"><span class="tag">說清楚改變</span><em>國際論壇</em>：把台灣的永續帶出去</div><div class="pgrid"><div class="prow"><figure style="width:960.0px;height:860.0px"><img src="img/forum_bkk.jpg" alt="" style="object-position:50% 50%"><figcaption>曼谷</figcaption></figure><div style="display:flex;flex-direction:column;gap:22px"><figure style="width:810.0px;height:272.0px"><img src="img/forum4.jpg" alt="" style="object-position:50% 78%"><figcaption>澎湖</figcaption></figure><figure style="width:810.0px;height:272.0px"><img src="img/forum2.jpg" alt="" style="object-position:50% 42%"><figcaption>台北</figcaption></figure><figure style="width:810.0px;height:272.0px"><img src="img/forum3.jpg" alt="" style="object-position:50% 18%"><figcaption>台北</figcaption></figure></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">說清楚改變</span><div class="big"><span class="pre">只有 3、4 位員工的麵包店<br>在我們的陪伴下</span><em>讀懂大客戶<br>對供應商的要求</em></div><div class="sub">它想進連鎖便利商店的供應鏈。對方的永續報告書裡，寫著對供應商的要求。我們帶老闆讀出來，提早準備。</div></div><div class="vis2"><img src="img/bakery.jpg" alt=""><div class="cap">示意圖</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">說清楚改變</span><div class="big"><span class="pre">我們陪一間庇護工場，<br>為支持它的企業</span><em>當起安全顧問</em></div><div class="sub">一家大企業把包裝工作交給庇護工場。工場指出產線上會讓人受傷的地方，企業因此修改了沿用數十年的作業流程。<span class="key">共好，是不犧牲任何一方夥伴。</span></div></div><div class="vis2"><img src="img/safety.jpg" alt=""><div class="cap">示意圖</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">說清楚改變</span><div class="big"><span class="pre">我們教小農說永續語言</span><em>10 家上市櫃公司的<br>採購代表<br>走進他們的市集</em></div><div class="sub">小農有好產品、好理念，原本說不出市場聽得懂的話。永續工作坊加一場市集之後，促成了長期的採購合作。</div></div><div class="vis2"><img src="img/market.jpg" alt=""><div class="cap">小農的永續市集</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">說清楚改變</span><div class="big"><span class="pre">藝術家和機能襪品牌<br>在我們的 ESG 共學坊相遇</span><em>一週簽約<br>一個月推出新產品</em></div><div class="sub">兩個原本不會相遇的行業，因為對永續有相同的想法而合作。這樣的跨界合作，我們透過顧問輔導與 ESG 共學坊已經促成 130 多件。</div></div><div class="vis2"><img src="img/socks.jpg" alt=""><div class="cap">藝術家圖案的聯名機能襪</div></div></div></div></section>
+<section class="s photos"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="ptitle"><span class="tag">說清楚改變</span><em>ESG 共學坊</em>：線上講座與講師聚會</div><div class="pgrid"><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/class1.jpg" alt="" style="object-position:100% 50%"><figcaption>線上講座</figcaption></figure><figure style="width:885.0px;height:419.0px"><img src="img/class2.jpg" alt="" style="object-position:100% 50%"><figcaption>線上講座</figcaption></figure></div><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/duofu1.jpg" alt="" style="object-position:50% 42%"><figcaption>講師感恩餐會</figcaption></figure><figure style="width:885.0px;height:419.0px"><img src="img/duofu2.jpg" alt="" style="object-position:50% 62%"><figcaption>講師感恩餐會</figcaption></figure></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">公司外部：棲地與文史認養</span><div class="big"><span class="pre">生物多樣性和社區那兩頁，<br>公司裡沒有人交得出資料</span><em>我們先讓<br>場域準備好</em></div><div class="sub">企業來認養時，那一塊地已經有人照顧、有紀錄，第一年就寫得出基線。</div></div><div class="vis2"><img src="img/visit.jpg" alt=""><div class="cap">走進滬尾休閒農業區</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">公司外部：棲地與文史認養</span><div class="big"><span class="pre">我們和臺灣休閒農業學會<br>合辦 ESG 農創師課程</span><em>農場主自己寫出<br>企業看得懂的白皮書</em></div><div class="sub">兩年半來，我們培訓的農業學員超過 100 位。每堂課寫出一章場域永續白皮書。</div></div><div class="vis2"><img src="img/agri.jpg" alt=""><div class="cap">ESG 永續農創師培育課程</div></div></div></div></section>
+<section class="s photos"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="ptitle"><span class="tag">公司外部：棲地與文史認養</span><em>ESG 農創師</em>課程</div><div class="pgrid"><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/agri1.jpg" alt="" style="object-position:50% 60%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/agri2.jpg" alt="" style="object-position:50% 40%"></figure></div><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/agri3.jpg" alt="" style="object-position:50% 45%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/agri4.jpg" alt="" style="object-position:50% 35%"></figure></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="txt"><span class="tag">公司外部：棲地與文史認養</span><div class="big"><span class="pre">我們陪休閒農業區準備好棲地</span><em>棲地裡有什麼<br>已經一筆一筆記下來</em></div><div class="sub">阿三哥農莊的咖啡園裡，自動相機拍到了麝香貓。農莊把生態紀錄寫進自己的永續白皮書。</div></div><div class="vis land doc"><img src="img/wp_eco.jpg" alt=""><div class="cap">阿三哥農莊的永續白皮書，農創師學員自己寫的</div></div></section>
+<section class="s photos"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="ptitle"><span class="tag">公司外部：棲地與文史認養</span><em>休閒農業區</em>的共識工作坊</div><div class="pgrid"><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/huwei1.jpg" alt="" style="object-position:50% 45%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/huwei2.jpg" alt="" style="object-position:50% 45%"></figure></div><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/huwei3.jpg" alt="" style="object-position:50% 60%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/huwei4.jpg" alt="" style="object-position:50% 50%"></figure></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">公司外部：棲地與文史認養</span><div class="big"><span class="pre">場域準備好之後</span><em>企業寫得出<br>生物多樣性那一頁</em></div><div class="sub">那一頁很多公司只能寫「無此情形」。認養一塊棲地，第一年寫基線，第二年起寫改變。已有企業投入資源。<br>生態監測系統由尼采實業提供。</div></div><div class="vis2"><img src="img/eco.jpg" alt=""><div class="cap">生態監測：尼采實業（畫面為示意）</div></div></div></div></section>
+<section class="s split"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="rowwrap"><div class="row2"><div class="txt"><span class="tag">公司外部：棲地與文史認養</span><div class="big"><span class="pre">除了生態，<br>社區的文史也能認養</span><em>社區那一頁<br>不只金額和人次</em></div><div class="sub">文史是社區的建築、人物、事件與信仰。故事線屬於社區，企業認養其中一批紀錄。<br>文史紀錄系統由圓展教育科技有限公司提供。</div></div><div class="vis2"><img src="img/kiln.jpg" alt=""><div class="cap">阿三哥農莊約八十年的木炭窯</div></div></div></div></section>
+<section class="s photos"><div class="brand"><img src="img/logo.png" alt="共好玟化"><b>永續是一種語言</b></div><div class="ptitle" style="font-size:46px"><span class="tag">公司外部：棲地與文史認養</span><em>滬尾休閒農業區</em>：可以認養的場域</div><div class="pgrid"><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/farm1.jpg" alt="" style="object-position:50% 50%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/farm2.jpg" alt="" style="object-position:60% 30%"></figure></div><div class="prow"><figure style="width:885.0px;height:419.0px"><img src="img/farm3.jpg" alt="" style="object-position:50% 45%"></figure><figure style="width:885.0px;height:419.0px"><img src="img/farm4.jpg" alt="" style="object-position:50% 55%"></figure></div></div></section>
+<div id="bar"></div>
+</div></div>
+<div id="panel">
+  <div id="ctl">
+    <button id="bprev">上一頁</button><button id="bplay">播放</button><button id="bnext">下一頁</button><button id="bfs">全螢幕</button>
+    <span id="pos"></span><span>鍵盤：← → 換頁、空白鍵暫停／播放、F 全螢幕</span>
+  </div>
+</div>
+<script>
+var SEC=8,S=[].slice.call(document.querySelectorAll('.s')),i=0,playing=false,t0=0;
+var box=document.getElementById('box'),stage=document.getElementById('stage'),bar=document.getElementById('bar');
+function fit(){stage.style.transform='scale('+(box.clientWidth/1920)+')';}
+function esc(t){return String(t||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});}
+function note(){document.getElementById('pos').textContent='第 '+(i+1)+' 頁／共 '+S.length+' 頁';}
+function show(n){S[i].classList.remove('on');i=(n+S.length)%S.length;S[i].classList.add('on');t0=performance.now();bar.style.width='0';note();}
+function next(){var n=i;do{n=(n+1)%S.length}while(playing&&S[n].dataset.skip);show(n);}
+function toggle(){playing=!playing;document.getElementById('bplay').textContent=playing?'暫停':'播放';if(playing){if(S[i].dataset.skip)next();else t0=performance.now();}}
+function fs(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}
+function tick(now){if(playing){var p=(now-t0)/(SEC*1000);bar.style.width=Math.min(p,1)*100+'%';if(p>=1)next();}requestAnimationFrame(tick);}
+document.addEventListener('fullscreenchange',function(){document.body.classList.toggle('fs',!!document.fullscreenElement);fit();});
+addEventListener('resize',fit);S[0].classList.add('on');fit();note();playing=true;document.getElementById('bplay').textContent='暫停';t0=performance.now();requestAnimationFrame(tick);
+addEventListener('keydown',function(e){
+  if(e.key===' '){e.preventDefault();toggle();}
+  else if(e.key==='ArrowRight')show(i+1);
+  else if(e.key==='ArrowLeft')show(i-1);
+  else if(e.key==='f'||e.key==='F')fs();});
+document.getElementById('bprev').onclick=function(){show(i-1)};
+document.getElementById('bnext').onclick=function(){show(i+1)};
+document.getElementById('bplay').onclick=toggle;
+document.getElementById('bfs').onclick=fs;
+box.addEventListener('click',function(){show(i+1)});
+</script>
+</body>
+</html>
