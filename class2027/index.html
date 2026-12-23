@@ -144,6 +144,16 @@ textarea{width:100%;font:inherit;font-size:17px;border:2px solid var(--line);bor
 .opts#cl{grid-template-columns:repeat(3,1fr);max-height:340px;overflow:auto;padding:2px}
 .opts#cl .op{font-size:15px;justify-content:center;min-height:48px;padding:8px 4px}
 .cardimg{display:block;width:100%;border-radius:18px;box-shadow:0 8px 20px rgba(40,60,80,.2)}
+.optin{display:flex;gap:10px;align-items:flex-start;margin-top:14px;background:#fff;border-radius:14px;padding:12px;font-size:15px;line-height:1.5;cursor:pointer;box-shadow:0 2px 0 #e2d3b8}
+.optin input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--g);flex:none}
+.optin small{display:block;color:var(--soft);font-size:13px}
+.street-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.mini{flex:0 0 72%;scroll-snap-align:start;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 0 #e2d3b8}
+.mini .aw{height:16px;background:repeating-linear-gradient(90deg,#E6663C 0 18px,#FFF8EC 18px 36px)}
+.mini b{display:block;padding:10px 12px 0;font-size:16px}
+.mini b i{font-style:normal;font-size:12px;background:var(--g);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px}
+.mini p{margin:4px 12px 12px;font-size:15px;line-height:1.5}
+.mini em{font-style:normal;font-weight:800;color:var(--o)}
 /* 大廳 */
 .ms{display:grid;gap:10px;margin:12px 0}
 .ms div{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 3px 0 #e2d3b8}
@@ -169,7 +179,7 @@ textarea{width:100%;font:inherit;font-size:17px;border:2px solid var(--line);bor
 <body>
 <div class="demo" id="demobar">樣板：答案不會送出 ・ <button id="reset">重新開始</button></div>
 <div class="app">
-<div class="top"><span class="brand"><b>[ ESG共學坊 ]</b> 年終闖關</span><span class="tag">樣板 v9.7</span></div>
+<div class="top"><span class="brand"><b>[ ESG共學坊 ]</b> 年終闖關</span><span class="tag">樣板 v9.8</span></div>
 <main id="main"></main>
 </div>
 <script>
@@ -300,8 +310,9 @@ QS.forEach((qs,r)=>qs.forEach((q,j)=>{if(q.o&&q.kind!=='pose')q.same=sameOf(q.o.
 const WK=['一','二','三','四','五','六','日'],DP=['上午','中午','下午','晚上'],DPH={上午:'9–12',中午:'12–13',下午:'13–18',晚上:'19–22'};
 const API='https://script.google.com/macros/s/AKfycbyLxoxfDNjbEAEvb5tiuAA64iyuUV45-xJ0CMyiowMs-YxOcbvopsffJUNsVcKzzmYWqA/exec';const LIVE=/^https:/.test(API);
 let TOTAL_DONE=LIVE?0:29;
+let STREET=LIVE?[]:[{name:'黃柏齊',a:'公益團體',b:'企業合作媒合'},{name:'林玟燕',a:'品牌',b:'環保紙材與包裝設計'}];
 async function loadStats(){if(!LIVE)return;try{const d=await (await fetch(API+'?action=stats')).json();if(!d.ok)return;
-  TOTAL_DONE=d.done||0;QS.forEach(qs=>qs.forEach(q=>{if(q.o&&q.kind!=='pose')q.same=(d.counts||{})[q.id]||{};if(q.others&&d.walls&&d.walls[q.id])q.others=d.walls[q.id].filter(t=>t!==(RA&&S.ans&&Object.values(S.ans).map(a=>a&&a[q.id]&&a[q.id].t).find(Boolean)))}));
+  TOTAL_DONE=d.done||0;STREET=d.street||[];QS.forEach(qs=>qs.forEach(q=>{if(q.o&&q.kind!=='pose')q.same=(d.counts||{})[q.id]||{};if(q.others&&d.walls&&d.walls[q.id])q.others=d.walls[q.id].filter(t=>t!==(RA&&S.ans&&Object.values(S.ans).map(a=>a&&a[q.id]&&a[q.id].t).find(Boolean)))}));
   if(['map','room'].includes(S.screen)&&!document.querySelector('.modal'))keep(render)}catch(e){}}
 async function post_(o){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)});const d=await r.json();if(!d.ok)throw new Error(d.err||'not ok');return d}
 let warned=0;
@@ -347,7 +358,7 @@ map:()=>`${bagBar()}
 ${ROOMS.map((r,i)=>{const[x,y,w,h]=r.hot;return `<button class="hot${S.done[i]?' done':' pulse'}" data-room="${i}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-label="${r.k}・${r.p}${S.done[i]?'，已完成':''}"><span class="pill">${S.done[i]?'✓ ':''}${r.k}・${r.p}</span></button>`}).join('')}
 <button class="hot door" data-go="lobby" style="left:32.4%;top:76.4%;width:10.2%;height:12.2%" aria-label="大廳：一路走來"><span class="pill">大廳</span></button>
 <div class="mapme">${avatarIcon()}</div></div>
-${S.done.every(Boolean)?`<div class="card" style="margin-top:14px;text-align:center"><h2>五件寶物收齊了！</h2><p class="lead" style="margin:0">分享、合作、價值、影響、對話：這是 ESG共學坊一路想和你一起做到的五件事。謝謝你走完全程。</p><button class="btn y big" data-go="card" style="margin-top:14px">拿我的「共學坊這一年」卡</button></div>`:''}<div class="card" style="margin-top:14px"><p style="margin:0;font-size:16px;line-height:1.6">點大樓上的任一層走進去。<br><span style="color:var(--soft);font-size:14px">${TOTAL_DONE?`已經有 ${TOTAL_DONE} 位講師走完全部${LIVE?'':'（示範數字）'}`:'你可以是第一個走完全部的人'}</span></p></div>`,
+${S.done.every(Boolean)?`<div class="card" style="margin-top:14px;text-align:center"><h2>五件寶物收齊了！</h2><p class="lead" style="margin:0">分享、合作、價值、影響、對話：這是 ESG共學坊一路想和你一起做到的五件事。謝謝你走完全程。</p><button class="btn y big" data-go="card" style="margin-top:14px">拿我的「共學坊這一年」卡</button></div>`:''}${S.done[2]?streetCard():''}<div class="card" style="margin-top:14px"><p style="margin:0;font-size:16px;line-height:1.6">點大樓上的任一層走進去。<br><span style="color:var(--soft);font-size:14px">${TOTAL_DONE?`已經有 ${TOTAL_DONE} 位講師走完全部${LIVE?'':'（示範數字）'}`:'你可以是第一個走完全部的人'}</span></p></div>`,
 
 lobby:()=>`<div class="card"><span class="qk">大廳</span><h2>一路走來</h2><p class="lead">從 2023 年的實體聚會開始，到每週六晚上的講堂。</p>
 <div class="ph">
@@ -363,6 +374,10 @@ lobby:()=>`<div class="card"><span class="qk">大廳</span><h2>一路走來</h2>
 card:()=>`<div class="card"><h2>我的共學坊這一年</h2><p class="lead">存下來，或分享給朋友。</p><img class="cardimg" id="cardImg" alt="${esc(S.name)} 的 ESG共學坊年度卡"><div class="row sp" style="margin-top:14px"><button class="btn w" data-go="map">回到大樓</button><button class="btn" id="share">存下／分享</button></div><p class="note">如果按鈕沒反應，長按圖片也可以存到手機。</p></div>`,
 room:()=>{const r=ROOMS[S.room];if(S.room===2&&S.q>=0)return shopStage()+question();return `<div class="rhead"><img src="${IMG[r.img]}" alt=""><span class="rname">${r.k}・${r.p}</span><div class="me">${avatarIcon()}</div></div>${S.q<0?roomIntro(r):question()}`}
 };
+function streetCard(){const mine=(S.ans[2]||{}),p=mine.put||{};let list=STREET.filter(x=>x.name!==S.name);
+  if(mine.street!==false&&p.a&&p.b)list=[{name:S.name,a:p.a,b:p.b,me:1},...list];
+  return `<div class="card" style="margin-top:14px"><h2>櫥窗街</h2><p class="hint" style="margin:0 0 10px">${list.length>1?'往右滑，看看其他講師幫誰做什麼。':'你是第一間櫥窗，之後填的講師會排在你旁邊。'}</p>
+<div class="street-row">${list.map(x=>`<div class="mini"><div class="aw"></div><b>${esc(x.name)}${x.me?'<i>你</i>':''}</b><p>我幫<em>${esc(x.a)}</em>做<em>${esc(x.b)}</em></p></div>`).join('')}</div>${mine.street===false?'<p class="note">你選了不放上櫥窗街，所以這裡看不到你的櫥窗。</p>':''}</div>`}
 function shopStage(){const a=(S.ans[2]||{}),p=a.put||{},q3=QS[2][2],q2=QS[2][1];
   const txt=p.a||p.b?`我幫<b>${esc(p.a||'＿＿')}</b>做<b>${esc(p.b||'＿＿')}</b>`:'';
   const stk=a.bd?q3.o.find(o=>o[0]===a.bd)[1]:'';
@@ -388,6 +403,7 @@ function body(q){const a=RA(),v=a[q.id];
   if(q.kind==='one'||q.kind==='multi'){
     if(q.names){const ch=v||[];return `<input class="search" id="cq" type="search" placeholder="輸入名字找人" aria-label="搜尋講師名字" style="margin-bottom:10px">${ch.length?`<p class="note" style="margin:0 0 8px">已拉椅子：${ch.map(esc).join('、')}</p>`:''}`+optList(q,NM.filter(n=>n!==S.name).map(n=>[n,''])).replace('class="opts','id="cl" class="opts')}
     let h=optList(q,q.o)+fbBox(q);
+    if(q.preview)h+=`<label class="optin"><input type="checkbox" id="streetChk" ${a.street!==false?'checked':''}><span>把我的櫥窗放上「櫥窗街」，讓其他講師看到。<small>企業看不到，也不會顯示案例貼紙。</small></span></label>`;
     if(q.id==='gear'&&v&&v.length)h+=`<p class="note">你的背包：${v.map((g,i)=>`${i+1}. ${esc(g)}`).join('　')}</p>`;
     return h}
   if(q.kind==='text'){
@@ -452,6 +468,7 @@ function gift(i){const n=S.done.filter(Boolean).length,all=n===5;const d=documen
   d.innerHTML=`<div><span class="ribbon">${ROOMS[i].k}・${ROOMS[i].p} 完成</span><h2 id="gh">你拿到${TR_NAME[i]}</h2>${avatarIcon()}<p class="lead" style="margin:0 0 14px">${all?'五件都收齊了，你的小人物開始發光！':`已經戴在身上了。還有 ${5-n} 間可以逛。`}</p><button class="btn big" id="giftOk" ${all?'data-card="1"':''}>${all?'收下，拿我的年度卡':'收下，回到大樓'}</button></div>`;
   document.body.appendChild(d);$('#giftOk').focus()}
 
+document.addEventListener('change',e=>{if(e.target.id==='streetChk'){RA().street=e.target.checked;save()}});
 document.addEventListener('input',e=>{if(e.target.id==='q')fillNames(e.target.value);if(e.target.id==='cq'){const t=e.target.value.trim();document.querySelectorAll('#cl .op').forEach(b=>b.hidden=!!t&&!b.dataset.pick.includes(t))}if(e.target.id==='sa'||e.target.id==='sb'){const a=RA();a.put=a.put||{};a.put[e.target.id==='sa'?'a':'b']=e.target.value.trim();save();const st=$('#signTxt');if(st){const p=a.put;st.className=(p.a||p.b)?'':'empty';st.innerHTML=(p.a||p.b)?`我幫<b>${esc(p.a||'＿＿')}</b>做<b>${esc(p.b||'＿＿')}</b>`:'還沒上架'}const n=$('#next');if(n)n.setAttribute('aria-disabled',!(a.put.a&&a.put.b))}});
 const keep=f=>{const y=scrollY;f();scrollTo(0,y)};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -475,7 +492,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.id==='prev'){if(S.q===0){go('map');return}S.q--;save();render();scrollTo(0,0);return}
   if(b.id==='next'){const L=vis(),q=L[S.q];if(!okQ(q)){toast(q.kind==='sent'?'兩個空格都要填':q.kind==='text'?'先寫一句，按下貼上':q.kind==='two'?'兩排都要選一個':'先選一個答案');return}
     if(S.q<L.length-1){S.q++;save();render();scrollTo(0,0);return}
-    const first=!S.done[S.room];S.done[S.room]=1;S.screen='map';save();push();render();scrollTo(0,0);if(first)gift(S.room);return}
+    const first=!S.done[S.room];S.done[S.room]=1;S.screen='map';save();push().then(()=>setTimeout(loadStats,1500));render();scrollTo(0,0);if(first)gift(S.room);return}
   if(b.id==='giftOk'){document.querySelector('.modal').remove();if(b.dataset.card)go('card');return}
   if(b.id==='share'){shareCard();return}
 });
